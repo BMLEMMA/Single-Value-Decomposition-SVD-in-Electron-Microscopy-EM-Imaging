@@ -1,0 +1,22 @@
+#read in image:
+image_path = 'Enter image path' 
+#using openCV to read in the image
+img = cv2.imread(image_path)
+
+#converting to gray scale:
+gray_image = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+plt.imshow(gray_image)
+plt.axis('off')
+
+#applying SVD:
+u, s, v = np.linalg.svd(gray_image, full_matrices=False)
+print(f'u.shape:{u.shape},s.shape:{s.shape},v.shape:{v.shape}')
+
+
+comps = [3011, 1, 30, 60, 90, 150]
+plt.figure(figsize=(12, 6))
+
+low_rank = u[:, :comps[0]] @ np.diag(s[:comps[0]]) @ v[:comps[0], :] #adjust the index based on the n-value of interest
+plt.plot (2, 3, 6) #the last number doesn't really matter anymore since indexing is not used. 
+plt.imshow(low_rank, cmap='gray'
+# %%
